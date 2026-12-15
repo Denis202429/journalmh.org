@@ -398,7 +398,7 @@
                 <h5 class="mb-3">Полный текст статьи</h5>
                 <div class="row g-3">
                     <div class="col-md-12">
-                        <label class="form-label">Текст статьи (RU) <span class="text-danger">*обязательно к заполнению</span></label>
+                        <label class="form-label">Текст статьи (RU)</label>
                         <textarea name="text_ru" id="text_ru" class="form-control" rows="15" placeholder="Введите полный текст статьи на русском языке...">{{ old('text_ru') }}</textarea>
                         <small class="text-muted">Поддерживается HTML форматирование</small>
                     </div>
@@ -1074,32 +1074,6 @@
             btn.addEventListener('click', function() {
                 removeAuthor(this);
             });
-        });
-    });
-</script>
-
-<script>
-    // Клиентская валидация обязательного поля text_ru (TinyMCE скрывает textarea,
-    // поэтому нативный required ломает отправку формы — делаем проверку вручную)
-    document.addEventListener('DOMContentLoaded', function() {
-        const form = document.getElementById('article-form');
-        if (!form) return;
-
-        form.addEventListener('submit', function(e) {
-            const editor = tinymce.get('text_ru');
-            const textarea = document.getElementById('text_ru');
-            const value = editor ? editor.getContent({ format: 'text' }).trim() : (textarea ? textarea.value.trim() : '');
-
-            if (!value) {
-                e.preventDefault();
-                alert('Поле «Текст статьи (RU)» обязательно для заполнения.');
-                if (editor) {
-                    editor.focus();
-                } else if (textarea) {
-                    textarea.focus();
-                }
-                return false;
-            }
         });
     });
 </script>

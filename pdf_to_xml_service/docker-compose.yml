@@ -1,0 +1,28 @@
+services:
+  # Бэкенд на FastAPI (принимает PDF, вызывает GROBID, отдаёт RINC-XML)
+  web:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      - GROBID_URL=http://grobid:8070
+      - TITLE_ID=91713817
+      - JOURNAL_TITLE=Современная гуманитаристика
+      - JOURNAL_ISSN=3034-6827
+      - JOURNAL_EISSN=3033-8638
+    depends_on:
+      - grobid
+    volumes:
+      - ./uploads:/app/uploads
+
+  # GROBID сервер
+  grobid:
+    image: lfoppiano/grobid:0.8.1
+    ports:
+      - "8070:8070"
+    environment:
+      - JAVA_OPTS=-Xmx4g
+    deploy:
+      resources:
+        limits:
+          memory: 6G

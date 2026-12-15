@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Issue;
 use App\Models\ArticleAuthor;
+use App\Services\PdfToRincConverter;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 
@@ -792,5 +793,130 @@ class IssueController extends Controller
         }
 
         $xml->endElement(); // author
+    }
+
+    // ---------- PDF → RINC-XML (суперадмин) ----------
+
+    public function pdfToXmlForm()
+    {
+        $data = session('pdf_to_xml_data');
+        $text = session('pdf_to_xml_text');
+        $stage = $data ? 'review' : 'upload';
+
+        return view('admin.issues.pdf-to-xml', compact('stage', 'data', 'text'));
+    }
+
+    public function pdfToXmlExtract(Request $request)
+    {
+        $request->validate([
+            'pdf' => 'required|file|mimes:pdf|max:102400', // до 100 МБ
+        ]);
+
+        $extractedText = PdfToRincConverter::extractText($request->file('pdf')->getRealPath());
+
+        // Грубая автозаполнялка: первая непустая строка текста — заготовка названия статьи
+        $lines = array_filter(array_map('trim', explode("\n", $extractedText)));
+        $firstTitle = $lines[0] ?? '';
+        $year = date('Y');
+        if (preg_match('/\b(19|20)\d{2}\b/', $extractedText, $m)) {
+            $year = (int) $m[0];
+            if ($year > date('Y') + 5) {
+                $year = date('Y');
+            }
+        }
+
+        $data = [
+            'journal' => [
+                'titleid' => PdfToRincConverter::TITLE_ID,
+                'issn' => '3034-6827',
+                'eissn' => '3033-8638',
+                'title' => 'Современная гуманитаристика',
+                'lang' => 'RUS',
+                'volume' => '',
+                'number' => '',
+                'alt_number' => '',
+                'part' => '',
+                'issue_pages' => '',
+                'year' => $year,
+                'iss_title_ru' => '',
+                'issue_doi' => '',
+                'edn' => '',
+            ],
+            'articles' => [
+                [
+                    'pages' => '',
+                    'art_type' => 'RAR',
+                    'lang_publ' => 'RUS',
+                    'title_ru' => $firstTitle,
+                    'title_en' => '',
+                    'title_cv' => '',
+                    'abstract_ru' => '',
+                    'abstract_en' => '',
+                    'abstract_cv' => '',
+                    'keywords_ru' => '',
+                    'keywords_en' => '',
+                    'keywords_cv' => '',
+                    'udk' => [],
+                    'bbk' => [],
+                    'rubrics' => [],
+                    'full_text_ru' => $extractedText,
+                    'date_received' => '',
+                    'date_accepted' => '',
+                    'date_publication' => '',
+                    'references_ru' => [],
+                    'authors' => [
+                        [
+                            'num' => 1,
+                            'author_id' => '',
+                            'role' => '',
+                            'is_correspondent' => false,
+                            'researcherid' => '',
+                            'spin' => '',
+                            'scopusid' => '',
+                            'orcid' => '',
+                            'individ' => [
+                                'ru' => ['surname' => '', 'name' => '', 'patronymic' => '', 'initials' => '', 'address' => '', 'town' => '', 'country' => '', 'otherInfo' => '', 'orgName' => '', 'email' => ''],
+                                'en' => ['surname' => '', 'name' => '', 'patronymic' => '', 'initials' => '', 'address' => '', 'town' => '', 'country' => '', 'otherInfo' => '', 'orgName' => '', 'email' => ''],
+                                'cv' => ['surname' => '', 'name' => '', 'patronymic' => '', 'initials' => '', 'address' => '', 'town' => '', 'country' => '', 'otherInfo' => '', 'orgName' => '', 'email' => ''],
+                            ],
+                        ],
+                    ],
+                ],
+            ],
+        ];
+
+        session(['pdf_to_xml_data' => $data, 'pdf_to_xml_text' => $extractedText]);
+
+        return view('admin.issues.pdf-to-xml', [
+            'stage' => 'review',
+            'data' => $data,
+            'text' => $extractedText,
+        ]);
+    }
+
+    public function pdfToXmlConvert(Request $request)
+    {
+        $validated = $request->validate([
+            'journal' => 'required|array',
+            'journal.titleid' => 'required|string',
+            'journal.title' => 'required|string',
+            'journal.year' => 'required|integer|min:1900|max:' . (date('Y') + 5),
+            'articles' => 'required|array|min:1',
+            'articles.*.pages' => 'required|string',
+            'articles.*.title_ru' => 'required|string',
+            'articles.*.authors' => 'required|array',
+        ]);
+
+        $xml = PdfToRincConverter::buildXml($validated);
+
+        session()->forget(['pdf_to_xml_data', 'pdf_to_xml_text']);
+
+        $filename = 'rinc_'
+            . preg_replace('/[^a-zA-Z0-9_-]/u', '_', $validated['journal']['titleid'] ?? 'issue')
+            . '_' . date('Ymd_His') . '.xml';
+
+        return response($xml, 200)
+            ->header('Content-Type', 'application/xml; charset=utf-8')
+            ->header('Content-Disposition', "attachment; filename=\"{$filename}\"");
     }
 }

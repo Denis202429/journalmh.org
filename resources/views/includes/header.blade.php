@@ -111,6 +111,12 @@
                         <li><a class="dropdown-item text-primary" href="{{ route('admin.issues.export.latest') }}">
                             <i class="bi bi-file-earmark-code"></i> Экспорт XML (последний выпуск)
                         </a></li>
+                        <li><a class="dropdown-item text-primary" href="{{ route('admin.issues.pdf-to-xml') }}">
+                            <i class="bi bi-file-earmark-text"></i> PDF &rarr; XML (РИНЦ)
+                        </a></li>
+                        <li><a class="dropdown-item text-primary" href="{{ route('admin.issues.pdf-to-xml.grobid') }}">
+                            <i class="bi bi-file-earmark-code"></i> PDF &rarr; XML (РИНЦ / GROBID)
+                        </a></li>
                         @endif
                     </ul>
                 </li>

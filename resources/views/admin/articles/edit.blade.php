@@ -402,8 +402,8 @@
                 <h5 class="mb-3">Полный текст статьи</h5>
                 <div class="row g-3">
                     <div class="col-md-12">
-                        <label class="form-label">Текст статьи (RU) <span class="text-danger">*обязательно к заполнению</span></label>
-                        <textarea name="text_ru" class="form-control" rows="15" placeholder="Введите полный текст статьи на русском языке..." required>{{ old('text_ru', $article->text_ru) }}</textarea>
+                        <label class="form-label">Текст статьи (RU)</label>
+                        <textarea name="text_ru" class="form-control" rows="15" placeholder="Введите полный текст статьи на русском языке...">{{ old('text_ru', $article->text_ru) }}</textarea>
                         <small class="text-muted">Поддерживается HTML форматирование</small>
                     </div>
                     <div class="col-md-12">

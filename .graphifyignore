@@ -1,0 +1,44 @@
+# Graphify: что не сканировать (синтаксис .gitignore). Адаптируйте под свой стек.
+
+# окружения и зависимости
+venv/
+.venv/
+env/
+node_modules/
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# сборка и кэши
+build/
+dist/
+out/
+target/
+coverage/
+.cache/
+models_cache/
+graphify-out/
+
+# данные и сгенерированные артефакты
+data/
+datasets/
+*.csv
+*.tsv
+*.parquet
+*.jsonl
+*.tmx
+*.xml
+*.zip
+*.tar.gz
+*.pdf
+*.sqlite
+*.db
+
+# редакторы и ОС
+.git/
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

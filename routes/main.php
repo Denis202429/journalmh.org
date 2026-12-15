@@ -83,6 +83,16 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
     Route::get('issues/{issue}/export-xml', [IssueController::class, 'exportXml'])->name('issues.export.xml')->middleware('superadmin');
     Route::get('issues/export-latest-xml', [IssueController::class, 'exportLatestXml'])->name('issues.export.latest')->middleware('superadmin');
 
+    // Конвертация PDF-статьи в RINC-XML (суперадмин)
+    Route::get('issues/pdf-to-xml', [IssueController::class, 'pdfToXmlForm'])->name('issues.pdf-to-xml')->middleware('superadmin');
+    Route::post('issues/pdf-to-xml', [IssueController::class, 'pdfToXmlExtract'])->name('issues.pdf-to-xml.extract')->middleware('superadmin');
+    Route::post('issues/pdf-to-xml/convert', [IssueController::class, 'pdfToXmlConvert'])->name('issues.pdf-to-xml.convert')->middleware('superadmin');
+
+    // Редирект на внешний GROBID/FastAPI сервер (суперадмин)
+    Route::get('issues/pdf-to-xml/grobid', function () {
+        return redirect('http://localhost:8001');
+    })->name('issues.pdf-to-xml.grobid')->middleware('superadmin');
+
     Route::get('articles', [ArticleController::class, 'index'])->name('articles.index');
     Route::get('articles/create', [ArticleController::class, 'create'])->name('articles.create');
     Route::post('articles', [ArticleController::class, 'store'])->name('articles.store');
