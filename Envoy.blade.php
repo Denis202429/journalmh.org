@@ -94,6 +94,17 @@ set -x
 # Добавляем директорию в безопасные для Git
 git config --global --add safe.directory {{ $appPath }}
 
+# Если на сервере остались локальные правки рабочей копии, git pull с merge падает
+# с ошибкой «Your local changes to the following files would be overwritten by merge».
+# Поэтому перед обновлением сохраняем такие правки в git stash (НЕ удаляем — их всегда
+# можно вернуть: git stash list / git stash pop), после чего рабочее дерево станет чистым
+# и pull пройдёт. Затрагиваются отслеживаемые файлы; неотслеживаемые (uploads и т.п.) не трогаем.
+if [ -n "$(git status --porcelain)" ]; then
+    STASH_MSG="autostash-before-deploy $(date '+%F %T')"
+    git stash push -m "$STASH_MSG" || true
+    echo "ВНИМАНИЕ: на сервере были локальные правки — они сохранены в git stash ($STASH_MSG). Показать: git stash list"
+fi
+
 git pull origin main --no-rebase
 git log -1 --pretty='Задеплоен коммит: %h %ad %s' --date=short
 

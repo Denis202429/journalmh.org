@@ -2,6 +2,12 @@
 set -e
 
 echo "Deploing..."
+
+# Спасаем локальные правки рабочей копии сервера в stash, иначе git pull падает
+if [ -n "$(git status --porcelain)" ]; then
+    git stash push -m "autostash-before-deploy $(date '+%F %T')" || true
+fi
+
 git pull origin main
 php artisan down
 php composer.phar install --no-dev --optimize-autoloader
