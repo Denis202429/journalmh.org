@@ -154,6 +154,8 @@ class ArticleController extends Controller
                     'patronymic_cv' => $authorData['patronymic_cv'] ?? null,
                     'org_name_ru' => $authorData['org_name_ru'] ?? null,
                     'org_name_en' => $authorData['org_name_en'] ?? null,
+                    'org_name_cv' => $authorData['org_name_cv'] ?? null,
+
                     'town_ru' => $authorData['town_ru'] ?? null,
                     'town_en' => $authorData['town_en'] ?? null,
                     'town_cv' => $authorData['town_cv'] ?? null,
@@ -371,6 +373,8 @@ class ArticleController extends Controller
                     'patronymic_cv' => $authorData['patronymic_cv'] ?? null,
                     'org_name_ru' => $authorData['org_name_ru'] ?? null,
                     'org_name_en' => $authorData['org_name_en'] ?? null,
+                    'org_name_cv' => $authorData['org_name_cv'] ?? null,
+
                     'town_ru' => $authorData['town_ru'] ?? null,
                     'town_en' => $authorData['town_en'] ?? null,
                     'town_cv' => $authorData['town_cv'] ?? null,

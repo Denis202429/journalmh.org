@@ -282,9 +282,9 @@
     "semantic_hash": ""
   },
   "app/Http/Controllers/Admin/ArticleController.php": {
-    "mtime": 1797403530.670386,
-    "seen": 1797403851.015442,
-    "ast_hash": "d110cbb7baf17b282d564181a7865ae7",
+    "mtime": 1797411994.636822,
+    "seen": 1797412020.7383168,
+    "ast_hash": "846957941408b9c2e075c1c505f431a5",
     "semantic_hash": ""
   },
   "app/Http/Controllers/Admin/IssueController.php": {
