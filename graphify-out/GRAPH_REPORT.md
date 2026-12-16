@@ -1,17 +1,17 @@
-# Graph Report - journalmh.org  (2026-12-15)
+# Graph Report - journalmh.org  (2026-12-16)
 
 ## Corpus Check
-- 497 files · ~8,142,017 words
+- 498 files · ~8,142,226 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 297 file(s) not represented in the graph (top: (none) 87, .ico 70, .config 38)
 
 ## Summary
-- 3008 nodes · 7181 edges · 406 communities (100 shown, 306 thin omitted)
+- 3010 nodes · 7182 edges · 406 communities (97 shown, 309 thin omitted)
 - Extraction: 84% EXTRACTED · 16% INFERRED · 0% AMBIGUOUS · INFERRED: 1147 edges (avg confidence: 0.85)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `17d4937e`
+- Built from commit: `27be5ba6`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -40,7 +40,7 @@
 - AppServiceProvider.php
 - Illuminate\Database\Eloquent\Model
 - MorfParser
-- Illuminate\Support\Facades\DB
+- zn
 - PostController
 - main.php
 - Illuminate\Database\Schema\Blueprint
@@ -84,15 +84,15 @@
 - public/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/js/trix.js
 - public/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/js/trix.js
 - public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/js/trix.js
-- FilterByChuvashWords
+- Commands/ChuvashMorphologyAnalyzer.php
 - AuthController
 - .FindInDictionary
 - FeaturesDeterminers
-- RouteServiceProvider.php
+- Illuminate\Support\Str
 - AffixInfoProvider
 - web
 - AnalyzeWord.php
-- ProfileController.php
+- IssueController
 - Illuminate\Database\Eloquent\Relations\BelongsTo
 - ContextRules
 - ContextRules
@@ -114,25 +114,24 @@
 - Helper
 - composer.json
 - AnalyzeGerasimovaCommand.php
-- PostController
+- FilterByChuvashWords
 - AffixInfoProvider
 - AffixInfoProvider
 - ParallelCorpusImportService.php
 - require-dev
 - PasswordResetTest.php
 - Illuminate\Foundation\Testing\RefreshDatabase
-- ji
+- web.php
 - ClearChuvAlphInfo
 - CorrectorStatsCommand.php
 - PrintUnicodeChars
 - laravel.test
 - README.md
 - php
-- ArticleController
+- Article
 - User
 - DroppingVowelsHandler
 - redis
-- SearchController.php
 - ContextRules
 - ImprovedAffixHandler
 - EventServiceProvider.php
@@ -152,7 +151,7 @@
 - services
 - environment
 - CountWords.php
-- FilterChuvashArticles.php
+- push_deploy.sh
 - ReplaceSymbols.php
 - AuthServiceProvider.php
 - 2025_12_20_120000_add_super_admin_to_users_table.php
@@ -263,32 +262,32 @@
 - `Шаг 3: Обновите RouteServiceProvider (если нужно)` --references--> `RouteServiceProvider`  [INFERRED]
   UPGRADE_GUIDE.md → app/Providers/RouteServiceProvider.php
 - `l()` --indirect_call--> `x()`  [INFERRED]
+  public_html/js/trix.js → public/js/app.js
+- `l()` --indirect_call--> `x()`  [INFERRED]
   public_html/public.html/js/trix.js → public/js/app.js
 - `l()` --indirect_call--> `x()`  [INFERRED]
   public_html/public.html/public.html/js/trix.js → public/js/app.js
-- `l()` --indirect_call--> `x()`  [INFERRED]
-  public_html/public.html/public.html/public.html/js/trix.js → public/js/app.js
 
 ## Import Cycles
 - None detected.
 
-## Communities (406 total, 306 thin omitted)
+## Communities (406 total, 309 thin omitted)
 
 ### Community 0 - "543"
 Cohesion: 0.05
-Nodes (67): 543(), ao(), ar(), Ba(), Be(), ca(), cr(), dn() (+59 more)
+Nodes (67): 543(), ao(), Ba(), br(), ca(), cc(), cn(), cr() (+59 more)
 
 ### Community 1 - "733"
-Cohesion: 0.06
-Nodes (74): i(), du(), $e(), Fa(), fn(), ga(), Ne(), oi() (+66 more)
+Cohesion: 0.07
+Nodes (56): du(), Fa(), oi(), Re(), t(), Te(), Zn(), 733() (+48 more)
 
 ### Community 2 - "ParseWebsite"
 Cohesion: 0.07
 Nodes (13): {closure#1}(), {closure#12}(), {closure#15}(), {closure#16}(), {closure#18}(), {closure#2}(), {closure#3}(), {closure#4}() (+5 more)
 
 ### Community 3 - "n"
-Cohesion: 0.07
-Nodes (46): 106(), 15(), 155(), a(), 18(), 191(), 202(), 213() (+38 more)
+Cohesion: 0.06
+Nodes (53): 106(), 15(), 155(), a(), 18(), 191(), 202(), 213() (+45 more)
 
 ### Community 4 - "Installer"
 Cohesion: 0.08
@@ -300,15 +299,11 @@ Nodes (6): MorphologyAnalyzeCommand, ChuvashMorphologyAnalyzer, FeaturesDetermin
 
 ### Community 6 - "Illuminate\Http\RedirectResponse"
 Cohesion: 0.07
-Nodes (11): ConfirmablePasswordController, EmailVerificationNotificationController, EmailVerificationPromptController, {closure#1}(), NewPasswordController, PasswordController, PasswordResetLinkController, RegisteredUserController (+3 more)
+Nodes (12): ConfirmablePasswordController, EmailVerificationNotificationController, EmailVerificationPromptController, {closure#1}(), NewPasswordController, PasswordResetLinkController, RegisteredUserController, VerifyEmailController (+4 more)
 
 ### Community 8 - "FeaturesDeterminer"
 Cohesion: 0.09
 Nodes (3): ChuvashAffixLevels, ChuvashMorphologyService, FeaturesDeterminer
-
-### Community 9 - "Issue"
-Cohesion: 0.08
-Nodes (3): IssueController, IssuePublicController, Issue
 
 ### Community 10 - "package.json"
 Cohesion: 0.08
@@ -316,75 +311,71 @@ Nodes (27): devDependencies, alpinejs@^3.4.2, autoprefixer@^10.4.2, axios@^0.21,
 
 ### Community 11 - "Controller"
 Cohesion: 0.08
-Nodes (5): SiteDesignController, Controller, CommentController, RegisterController, DonateController
+Nodes (5): PostController, SiteDesignController, Controller, CommentController, DonateController
 
 ### Community 12 - "r"
 Cohesion: 0.11
-Nodes (32): bo(), cc(), Ce(), ea(), er(), Fe(), hi(), _i() (+24 more)
-
-### Community 13 - "ArticleAuthor"
-Cohesion: 0.10
-Nodes (4): ArticlePublicController, MorfParsingLibrary, Article, ArticleAuthor
+Nodes (27): i(), ar(), bo(), Dr(), Fe(), gr(), hc(), hi() (+19 more)
 
 ### Community 14 - "Closure"
-Cohesion: 0.10
-Nodes (8): ActiveMiddleware, AdminMiddleware, ChatAccessMiddleware, LogMiddleware, RedirectIfAuthenticated, SetUploadLimits, SuperAdminMiddleware, TokenMiddleware
+Cohesion: 0.09
+Nodes (9): ActiveMiddleware, AdminMiddleware, ChatAccessMiddleware, Localization, LogMiddleware, RedirectIfAuthenticated, SetUploadLimits, SuperAdminMiddleware (+1 more)
 
 ### Community 15 - "so"
-Cohesion: 0.12
-Nodes (28): _a(), Bi(), ci(), co(), da(), De(), di(), fo() (+20 more)
+Cohesion: 0.18
+Nodes (18): _a(), Bi(), ci(), co(), da(), di(), fo(), ga() (+10 more)
 
 ### Community 16 - "Illuminate\Console\Command"
-Cohesion: 0.10
-Nodes (8): CalculateTextMetrics, CountWordsInMainTableCopy, DeleteRangeFromMainTableCopy, FillAddedBy, MigrateAuthorDegrees, MigrateRangeToMainTable, ReadOfficeDocuments, UpdateScrapedData
+Cohesion: 0.05
+Nodes (13): CalculateTextMetrics, CountUniqueAuthors, CountWordsInMainTableCopy, DeleteRangeFromMainTableCopy, FillAddedBy, ImportChuvAlph, MigrateAuthorDegrees, MigrateBackToMainTable (+5 more)
 
 ### Community 17 - "ScrapedData"
 Cohesion: 0.08
-Nodes (7): CountContentCharacters, CountUniqueAuthors, CountUniqueTitles, FindDuplicateUrls, ImportDataCommand, RemoveFormattingText, ScrapedData
+Nodes (7): CountContentCharacters, CountUniqueTitles, FilterChuvashArticles, FindDuplicateUrls, ImportDataCommand, NormalizeChuvashUrls, ScrapedData
 
 ### Community 19 - "MorfParser"
 Cohesion: 0.09
 Nodes (20): MorfParser, AffInfoPath, Affix, AffixesPath, AffixInfo, ChastRechi, COUNT, DictionaryPath (+12 more)
 
 ### Community 20 - "Руководство по обновлению проекта до PHP 8.4 и Laravel 11"
-Cohesion: 0.08
-Nodes (22): RouteServiceProvider, 1. Структура bootstrap/app.php, 2. Middleware, 3. RouteServiceProvider, ⚠️ ВАЖНО: Прочитайте перед началом, Изменения в Laravel 11, Полезные ссылки, Потенциальные проблемы и решения (+14 more)
+Cohesion: 0.12
+Nodes (16): ⚠️ ВАЖНО: Прочитайте перед началом, Полезные ссылки, Потенциальные проблемы и решения, Проблема 1: Пакеты не совместимы с Laravel 11, Проблема 2: Ошибки при обновлении зависимостей, Проблема 3: Ошибки в коде после обновления, Проверка после обновления, Руководство по обновлению проекта до PHP 8.4 и Laravel 11 (+8 more)
 
 ### Community 21 - "AppServiceProvider.php"
-Cohesion: 0.09
+Cohesion: 0.12
 Nodes (5): AppServiceProvider, BroadcastServiceProvider, {closure#1}(), TestServiceProvider, Test
 
 ### Community 22 - "Illuminate\Database\Eloquent\Model"
-Cohesion: 0.16
-Nodes (7): Currency, Donate, MainTable1, Parallel, ParallelChvRu, SiteContent, SiteSetting
+Cohesion: 0.12
+Nodes (9): {closure#2}(), ChuvAlph, Currency, Donate, MainTable1, Parallel, ParallelChvRu, SiteContent (+1 more)
 
-### Community 24 - "Illuminate\Support\Facades\DB"
+### Community 24 - "zn"
 Cohesion: 0.09
-Nodes (4): ImportChuvAlph, MigrateBackToMainTable, MoveUrlToHelpUrl, NormalizeChuvashUrls
+Nodes (38): Be(), Ce(), De(), fn(), gi(), He(), ke(), Le() (+30 more)
 
 ### Community 25 - "PostController"
 Cohesion: 0.11
 Nodes (6): alert(), test(), validate(), BlogController, PostController, Post
 
 ### Community 26 - "main.php"
-Cohesion: 0.10
-Nodes (3): SiteContentController, TestController, UserController
+Cohesion: 0.08
+Nodes (4): SiteContentController, LocalizationController, TestController, UserController
 
 ### Community 27 - "Illuminate\Database\Schema\Blueprint"
 Cohesion: 0.16
 Nodes (15): {closure#1}(), {closure#2}(), {closure#3}(), {closure#4}(), {closure#5}(), {closure#6}(), {closure#7}(), {closure#8}() (+7 more)
 
 ### Community 28 - "MainTable"
-Cohesion: 0.13
-Nodes (4): AnalyzeCharacterFrequency, MigrateMainTableData, ReplaceContentCharacters, MainTable
+Cohesion: 0.17
+Nodes (3): AnalyzeCharacterFrequency, ReplaceContentCharacters, MainTable
 
 ### Community 29 - "x"
-Cohesion: 0.45
-Nodes (19): a(), c(), d(), e(), f(), g(), h(), i() (+11 more)
+Cohesion: 0.49
+Nodes (18): a(), c(), d(), e(), f(), g(), h(), i() (+10 more)
 
 ### Community 30 - "web.php"
-Cohesion: 0.12
-Nodes (4): SitePageController, SitePageController, SitePage, GET /lang/{locale}()
+Cohesion: 0.13
+Nodes (4): SitePageController, SearchController, SitePageController, SitePage
 
 ### Community 32 - "require"
 Cohesion: 0.11
@@ -455,8 +446,8 @@ Cohesion: 0.49
 Nodes (18): a(), c(), d(), e(), f(), g(), h(), i() (+10 more)
 
 ### Community 49 - "o"
-Cohesion: 0.16
-Nodes (17): f(), Cu(), io(), Iu(), lr(), Me(), no(), Nu() (+9 more)
+Cohesion: 0.17
+Nodes (16): f(), Cu(), io(), Iu(), lr(), Me(), no(), Nu() (+8 more)
 
 ### Community 50 - "public/js/trix.js"
 Cohesion: 0.49
@@ -530,13 +521,9 @@ Nodes (18): a(), c(), d(), e(), f(), g(), h(), i() (+10 more)
 Cohesion: 0.49
 Nodes (18): a(), c(), d(), e(), f(), g(), h(), i() (+10 more)
 
-### Community 68 - "FilterByChuvashWords"
-Cohesion: 0.14
-Nodes (4): ChuvashMorphologyAnalyzer, {closure#1}(), FilterByChuvashWords, ImportParallelChvRuData
-
-### Community 69 - "AuthController"
-Cohesion: 0.12
-Nodes (3): AuthController, LocalizationController, Localization
+### Community 68 - "Commands/ChuvashMorphologyAnalyzer.php"
+Cohesion: 0.17
+Nodes (3): ChuvashMorphologyAnalyzer, CreateSymlinks, ImportParallelChvRuData
 
 ### Community 73 - "AffixInfoProvider"
 Cohesion: 0.17
@@ -546,17 +533,9 @@ Nodes (5): AffixInfoProvider, RecoveryMode, Both, With, Without
 Cohesion: 0.12
 Nodes (15): resources, deploy, environment, image, ports, memory, limits, services (+7 more)
 
-### Community 76 - "ProfileController.php"
-Cohesion: 0.16
-Nodes (3): ProfileController, StorePostRequest, ProfileUpdateRequest
-
-### Community 80 - "AddStemForms"
-Cohesion: 0.24
-Nodes (3): AddStemForms, {closure#2}(), ChuvAlph
-
 ### Community 81 - "UpdateEmptyOrganizations.php"
-Cohesion: 0.14
-Nodes (3): CreateSymlinks, test, UpdateEmptyOrganizations
+Cohesion: 0.15
+Nodes (3): ReadOfficeDocuments, test, UpdateEmptyOrganizations
 
 ### Community 82 - "SearchMode"
 Cohesion: 0.14
@@ -578,13 +557,21 @@ Nodes (3): {closure#1}(), {closure#2}(), {closure#1}()
 Cohesion: 0.23
 Nodes (3): TestMorfParser, Constants, TestClass
 
+### Community 89 - "PostController"
+Cohesion: 0.08
+Nodes (8): PostController, {closure#3}(), RouteServiceProvider, 1. Структура bootstrap/app.php, 2. Middleware, 3. RouteServiceProvider, Изменения в Laravel 11, Шаг 3: Обновите RouteServiceProvider (если нужно)
+
 ### Community 90 - "TestCase"
 Cohesion: 0.21
 Nodes (3): AuthenticationTest, ExampleTest, TestCase
 
+### Community 92 - "LoginRequest"
+Cohesion: 0.15
+Nodes (3): AuthenticatedSessionController, LoginRequest, StorePostRequest
+
 ### Community 93 - "ValidationController.php"
-Cohesion: 0.22
-Nodes (3): {closure#1}(), ValidationController, Phone
+Cohesion: 0.13
+Nodes (4): PasswordController, {closure#1}(), ValidationController, Phone
 
 ### Community 96 - "composer.json"
 Cohesion: 0.18
@@ -593,10 +580,6 @@ Nodes (10): autoload-dev, psr-4, description, keywords, license, minimum-stabili
 ### Community 102 - "require-dev"
 Cohesion: 0.20
 Nodes (10): require-dev, fakerphp/faker, laravel/breeze, laravel/envoy, laravel/pint, laravel/sail, mockery/mockery, nunomaduro/collision (+2 more)
-
-### Community 105 - "ji"
-Cohesion: 0.27
-Nodes (10): br(), cn(), ii(), ji(), _n(), wi(), Xr(), de() (+2 more)
 
 ### Community 108 - "PrintUnicodeChars"
 Cohesion: 0.31
@@ -613,6 +596,10 @@ Nodes (8): About Laravel, Code of Conduct, Contributing, Laravel Sponsors, Learn
 ### Community 112 - "php"
 Cohesion: 0.25
 Nodes (8): css, not-name, js, finder, php, disabled, finder, preset
+
+### Community 113 - "Article"
+Cohesion: 0.15
+Nodes (3): ArticleController, ArticlePublicController, Article
 
 ### Community 116 - "redis"
 Cohesion: 0.25
@@ -676,23 +663,23 @@ Nodes (3): extra, laravel, dont-discover
 
 ## Knowledge Gaps
 - **90 isolated node(s):** `OnlyGlagol`, `NotGlagol`, `Any`, `Prichastie`, `DeePrichastie` (+85 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 945 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **306 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 947 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **309 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `x()` connect `x` to `733`, `public_html/public.html/js/trix.js`, `public_html/public.html/public.html/js/trix.js`, `public_html/public.html/public.html/public.html/js/trix.js`, `public_html/public.html/public.html/public.html/public.html/js/trix.js`, `public_html/public.html/public.html/public.html/public.html/public.html/js/trix.js`, `public_html/public.html/public.html/public.html/public.html/public.html/public.html/js/trix.js`, `public_html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/js/trix.js`, `public_html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/js/trix.js`, `public_html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/js/trix.js`, `public_html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/js/trix.js`, `public_html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/js/trix.js`, `public_html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/js/trix.js`, `public_html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/js/trix.js`, `public_html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/js/trix.js`, `public_html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/js/trix.js`, `public_html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/js/trix.js`, `public/js/trix.js`, `public/public.html/js/trix.js`, `public/public.html/public.html/js/trix.js`, `public/public.html/public.html/public.html/js/trix.js`, `public/public.html/public.html/public.html/public.html/js/trix.js`, `public/public.html/public.html/public.html/public.html/public.html/js/trix.js`, `public/public.html/public.html/public.html/public.html/public.html/public.html/js/trix.js`, `public/public.html/public.html/public.html/public.html/public.html/public.html/public.html/js/trix.js`, `public/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/js/trix.js`, `public/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/js/trix.js`, `public/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/js/trix.js`, `public/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/js/trix.js`, `public/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/js/trix.js`, `public/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/js/trix.js`, `public/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/js/trix.js`, `public/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/js/trix.js`, `public/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/js/trix.js`, `public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/js/trix.js`?**
+- **Why does `x()` connect `733` to `x`, `public_html/public.html/js/trix.js`, `public_html/public.html/public.html/js/trix.js`, `public_html/public.html/public.html/public.html/js/trix.js`, `public_html/public.html/public.html/public.html/public.html/js/trix.js`, `public_html/public.html/public.html/public.html/public.html/public.html/js/trix.js`, `public_html/public.html/public.html/public.html/public.html/public.html/public.html/js/trix.js`, `public_html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/js/trix.js`, `public_html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/js/trix.js`, `public_html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/js/trix.js`, `public_html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/js/trix.js`, `public_html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/js/trix.js`, `public_html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/js/trix.js`, `public_html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/js/trix.js`, `public_html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/js/trix.js`, `public_html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/js/trix.js`, `public_html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/js/trix.js`, `public/js/trix.js`, `public/public.html/js/trix.js`, `public/public.html/public.html/js/trix.js`, `public/public.html/public.html/public.html/js/trix.js`, `public/public.html/public.html/public.html/public.html/js/trix.js`, `public/public.html/public.html/public.html/public.html/public.html/js/trix.js`, `public/public.html/public.html/public.html/public.html/public.html/public.html/js/trix.js`, `public/public.html/public.html/public.html/public.html/public.html/public.html/public.html/js/trix.js`, `public/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/js/trix.js`, `public/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/js/trix.js`, `public/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/js/trix.js`, `public/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/js/trix.js`, `public/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/js/trix.js`, `public/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/js/trix.js`, `public/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/js/trix.js`, `public/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/js/trix.js`, `public/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/js/trix.js`, `public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/public.html/js/trix.js`?**
   _High betweenness centrality (0.069) - this node is a cross-community bridge._
 - **Are the 18 inferred relationships involving `543()` (e.g. with `an()` and `br()`) actually correct?**
   _`543()` has 18 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `OnlyGlagol`, `NotGlagol`, `Any` to the rest of the system?**
   _90 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `543` be split into smaller, more focused modules?**
-  _Cohesion score 0.04514363885088919 - nodes in this community are weakly interconnected._
-- **Why does `733()` connect `733` to `543`, `n`, `ji`, `r`, `so`, `o`, `x`?**
+  _Cohesion score 0.048153214774281805 - nodes in this community are weakly interconnected._
+- **Why does `733()` connect `733` to `543`, `n`, `r`, `so`, `o`, `zn`?**
   _High betweenness centrality (0.036) - this node is a cross-community bridge._
 - **Are the 29 inferred relationships involving `733()` (e.g. with `b()` and `C()`) actually correct?**
   _`733()` has 29 INFERRED edges - model-reasoned connections that need verification._
 - **Should `733` be split into smaller, more focused modules?**
-  _Cohesion score 0.057942057942057944 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.07288135593220339 - nodes in this community are weakly interconnected._
