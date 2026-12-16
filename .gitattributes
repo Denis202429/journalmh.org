@@ -1,4 +1,29 @@
-* text=auto
+# Единый перевод строк во всём проекте: LF (совпадает с .editorconfig -> end_of_line = lf).
+# Без eol=lf git при каждом add/commit печатает для каждого текстового файла
+# "warning: CRLF will be replaced by LF in ...".
+* text=auto eol=lf
+
+# Windows-скрипты обязаны оставаться в CRLF, иначе ломаются cmd/bat
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
+
+# Бинарные и архивные файлы: git не должен их нормализовать/конвертировать
+*.ico binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.woff binary
+*.woff2 binary
+*.ttf binary
+*.eot binary
+*.pdf binary
+*.phar binary
+*.zip binary
+*.sql linguist-generated
+*.lock linguist-generated
 *.css linguist-vendored
 *.scss linguist-vendored
 *.js linguist-vendored

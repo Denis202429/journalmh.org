@@ -41,3 +41,16 @@ php-ext-snappy/
 
 # Служебные файлы при отладке деплоя (дампы вывода, тестовые скрипты)
 /storage/_*
+
+# Рекурсивные копии public внутри себя (артефакт неудачного копирования/распаковки).
+# Были в индексе с коммита "Initial commit" и генерировали тысячи предупреждений
+# "CRLF will be replaced by LF" и ошибок "Filename too long" при каждом деплое.
+/public/public.html/
+/public_html/public.html/
+**/public.html/
+
+# Лог деплоя: инструмент деплоя пишет его в корень проекта файлом с именем домена
+/journalmh.org
+
+# Локальный кэш graphify (AST/stat-index) — пересоздаётся командой "graphify update ."
+/graphify-out/cache/
